@@ -1,10 +1,12 @@
+
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, Integer, String
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-engine = create_engine("mysql+pymysql://root:123456@localhost:3306/colombia")
+engine = create_engine(os.getenv("DATABASE_URL"))")
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
 app = FastAPI()
